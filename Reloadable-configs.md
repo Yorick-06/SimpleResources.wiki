@@ -10,7 +10,7 @@ ReloadableResourceKey<List<Item>> specialItems = Configs.simpleReloadable(Identi
 It also has an overloaded method for adding a reload listener which gets invoked when the config gets reloaded (includes first load).
 ```
 Consumer<List<Item>> reloadListener = items -> System.out.println("Reloaded my special items");
-ReloadableResourceKey<List<Item>> specialItems = SimpleResources.simple(Identifier.of(MOD_ID, "special_items"), List::of, Registries.ITEM.getCodec().listOf(), reloadListener);
+ReloadableResourceKey<List<Item>> specialItems = SimpleResources.simpleReloadable(Identifier.of(MOD_ID, "special_items"), List::of, Registries.ITEM.getCodec().listOf(), reloadListener);
 ```
 The ```ReloadableResourceKey``` can be used to get the currently loaded value.
 ```
