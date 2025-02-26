@@ -1,11 +1,11 @@
 
 # Welcome to the wiki!
-### [Single file configs](github.com/Yorick_06/SimpleResources/wiki/single_file_configs)
-### [Resource tree configs](github.com/Yorick_06/SimpleResources/wiki/resource_tree_configs)
-### [Making the configs reloadable](github.com/Yorick_06/SimpleResources/wiki/reloadable_configs)
-### [Data pack / resource pack resources](github.com/Yorick_06/SimpleResources/wiki/pack_resources)
-### [Loading files not serialized by codecs](github.com/Yorick_06/SimpleResources/wiki/loading_custom_files)
-### [Registering custom DynamicOps](github.com/Yorick_06/SimpleResources/wiki/registering_ops)
+### [Single file configs](Single-file-configs)
+### [Resource tree configs](Resource-tree-configs)
+### [Making the configs reloadable](Reloadable-configs)
+### [Data pack / resource pack resources](Data-pack-/-resource-pack-resources)
+### [Loading files not serialized by codecs](Loading-files-not-serialized-by-codecs)
+### [Registering custom DynamicOps](Registering-custom-DynamicOps)
 ### [Commands](Commands)
 ### [Codecs](Codecs)
 ### [Utils](Utils)
