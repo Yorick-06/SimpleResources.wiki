@@ -9,4 +9,4 @@
 ### [Commands](github.com/Yorick_06/SimpleResources/wiki/commands)
 ### [Codecs](github.com/Yorick_06/SimpleResources/wiki/codecs)
 ### [Utils](github.com/Yorick_06/SimpleResources/wiki/utils)
-### [Changelog](github.com/Yorick_06/SimpleResources/wiki/changelog)
+### [Changelog](Changelog)
