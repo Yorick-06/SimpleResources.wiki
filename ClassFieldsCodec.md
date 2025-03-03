@@ -114,8 +114,8 @@ the codec and when specifying the codec with ```ClassFieldsCodec.withCodec(Codec
 ## @Ignore
 This annotation marks the field as ignored, this means that it will get ignored for both serialization and deserialization.
 
-## @Optional
-By default, any data loaded by this codec must include values for all the fields. By marking this field as ```@Optional```,
+## @OptionalField
+By default, any data loaded by this codec must include values for all the fields. By marking this field as ```@OptionalField```,
 if the key is missing the field in the class won't get modified during the loading process.
 
 ## @IncludeParent
