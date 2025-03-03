@@ -88,6 +88,10 @@ To receive the actual codec just use
 ```
 Codec<MyConfig> codec = codecBuilder.build();
 ```
+To receive a map codec just use
+```
+MapCodec<MyConfig> codec = codecBuilder.buildMap();
+```
 
 # Only serializing fields of a superclass
 When creating the codec using ```ClassFieldsCodec.builder(Class, Supplier)``` or ```ClassFieldsCodec.of(Class, Supplier)```
