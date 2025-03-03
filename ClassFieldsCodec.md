@@ -119,5 +119,4 @@ This annotation can be used on the class to also serialize/deserialize the field
 checked for this annotation.
 
 # Restrictions
-- No field in the class can have a null value
 - The class cannot be a record
