@@ -5,8 +5,9 @@ example of adding a text ```ResourceReadWriter```, it won't care about the file 
 ```
 public class TextResourceReadWriter imlements ResourceReadWriter<List<String>> {
    
+    //lookup is not present when loading from the config directory
     @Override
-    public List<String> read(String fileExtension, Reader reader) throws Exception {
+    public List<String> read(String fileExtension, Reader reader, @Nullable RegistryWrapper.WrapperLookup lookup) throws Exception {
         List<String> result = new ArrayList<>();
         Scanner scanner = new Scanner(reader);
         while (scanner.hasNext()) {
@@ -30,7 +31,7 @@ You can also modify it to only read ```txt``` files
 public class TextResourceReadWriter imlements ResourceReadWriter<List<String>> {
    
     @Override
-    public List<String> read(String fileExtension, Reader reader) throws Exception {
+    public List<String> read(String fileExtension, Reader reader, @Nullable RegistryWrapper.WrapperLookup lookup) throws Exception {
         if(!"txt".equals(fileExtension)) {
             throw new IllegalArgumentException("This file does not have the txt estension!");
         }
