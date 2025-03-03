@@ -9,4 +9,5 @@
 ### [Commands](Commands)
 ### [Codecs](Codecs)
 ### [Utils](Utils)
+### [SimpleRegistry and SimpleDynamicRegistry](SimpleRegistry-and-SimpleDynamicRegistry)
 ### [Changelog](Changelog)
