@@ -1,13 +1,18 @@
 Using different file formats (such as ```toml``` or ```yml```) is not supported by default, but they can be added.
+
+As of 2.1.0 the following addons are supported
+- [Toml Resources](https://github.com/Yorick-06/TomlResources)
+- [YAML Resources](https://github.com/Yorick-06/YAMLResources)
+
 The arguments for this method are:
 
 - T is the base class of your format (json uses ```JsonElement```)
 - The file extension of this format
 - The DynamicOps instance of your format 
-- A Function which receives a reader of the input data and returns T
-- A BiConsumer which writes the received T into the File
+- OpsReader - a Function which receives a reader of the input data and returns T, but also has ```throws Exception``` in its signature
+- OpsWriter - a BiConsumer which writes the received T into the File, but also has ```throws Exception``` in its signature
 ```
-SimpleResources.registerOps(String fileExtension, DynamicOps<T> ops, Function<Reader, T> readerParser, BiConsumer<File, T> writer);
+SimpleResources.registerOps(String fileExtension, DynamicOps<T> ops, OpsReader<T> readerParser, OpsWriter<T> writer);
 ```
 Json is registered with
 ```
