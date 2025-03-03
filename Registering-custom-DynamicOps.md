@@ -1,6 +1,6 @@
 Using different file formats (such as ```toml``` or ```yml```) is not supported by default, but they can be added.
 
-As of 2.1.0 the following addons are supported
+As of 2.1.0 the following addons are supported and any registered ops also work for default minecraft resources
 - [Toml Resources](https://github.com/Yorick-06/TomlResources)
 - [YAML Resources](https://github.com/Yorick-06/YAMLResources)
 
