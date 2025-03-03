@@ -1,4 +1,4 @@
-This registers a new data pack / resource pack resource using fabrics api.
+This registers a new data pack / resource pack resource using fabrics api. Can be simplified with a [SimleReloadableRegistry](SimpleRegistry-and-SimpleDynamicRegistry).
 
 Adding a data pack resource
 - The identifiers namespace should be your mod id, the path is the resource name - such as minecrafts "tags" or "advancement"
