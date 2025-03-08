@@ -1,3 +1,10 @@
+## Release - 2.2.0 8/3/2025
+- Added a config which contains the users preferred extension and an option to send datapack reload errors as feedback to the user
+- Config file extensions are no longer specified when creating the config, but the users preferred extension is used
+- When using the /reload command, the errors from loading datapacks are now sent to the user which used /reload (similarly to how /simpleResources reload  does) - can be disabled in the config
+- Changed the /reloadConfig and /reloadServerConfig to /simpleResources and /simpleResourcesServer, now allows converting configs between different file types using /simpleResources convert
+- Fixed an error when which caused the generation of a config with a non-json extension to fail
+
 ## Release - 2.1.0 3/3/2025
 - Extra formats registered with registerDynamicOps() can now be used for minecraft resources
 - ClassFieldsCodec now allows null values
