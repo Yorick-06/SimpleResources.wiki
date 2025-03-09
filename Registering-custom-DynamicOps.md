@@ -4,20 +4,44 @@ As of 2.1.0 the following addons are supported and any registered ops also work 
 - [Toml Resources](https://github.com/Yorick-06/TomlResources)
 - [YAML Resources](https://github.com/Yorick-06/YAMLResources)
 
-The arguments for this method are:
+## Registering the entrypoint
+To make sure the file extensions are registered before a config is loaded, the registration of custom extensions needs to be done through entrypoints. In your ```fabric.mod.json ```
+```
+"entrypoints": {
+  "main": [
+    (...)
+  ],
+  "client": [
+    (...)
+  ],
+  "simple-resources:file_type": [
+    "com.example.FormatClass"
+  ]
+}
+```
+The specified class must implement the ```cz.yorick.api.FileTypeInitializer``` interface. This interface will require you to override 4 methods.
 
-- T is the base class of your format (json uses ```JsonElement```)
-- The file extension of this format
-- The DynamicOps instance of your format 
-- OpsReader - a Function which receives a reader of the input data and returns T, but also has ```throws Exception``` in its signature
-- OpsWriter - a BiConsumer which writes the received T into the File, but also has ```throws Exception``` in its signature
+T is the base class of your format (json uses ```JsonElement```)
 ```
-SimpleResources.registerOps(String fileExtension, DynamicOps<T> ops, OpsReader<T> readerParser, OpsWriter<T> writer);
+T read(Reader reader) throws Exception;
 ```
-Json is registered with
+Reads data from the reader, can throw an exception if something goes wrong
 ```
-registerOps("json", JsonOps.INSTANCE, JsonParser::parseReader, CodecResourceReadWriter::writeJson);
+void write(Writer writer, T data) throws Exception;
 ```
+Writes the data to the writer, can throw an exception if something goes wrong
+```
+DynamicOps<T> getOps();
+```
+Returns the ```DynamicOps``` instance used to parse codecs
+```
+String getExtension();
+```
+Returns the file extension without a ```.``` (```json```, not ```.json```)
+
+You can also check the source for both [Toml Resources](https://github.com/Yorick-06/TomlResources) and [YAML Resources](https://github.com/Yorick-06/YAMLResources) for an example.
+
 The registered extension is supported for anything serialized/deserialized by this mod, this includes files in the config
 directory, but also files from data packs and resource packs. It also supports combinations of files - the same data pack
-resource can be specified in a .json file or your custom registered ops and both will get loaded.
+resource can be specified in a .json file or your custom registered ops and both will get loaded. Might also work for some
+other mods if they use the minecraft ```JsonDataLoader``` class to parse their resources but it is not supported.
