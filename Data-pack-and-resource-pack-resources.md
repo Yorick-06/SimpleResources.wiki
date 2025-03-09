@@ -3,6 +3,7 @@ This registers a new data pack / resource pack resource using fabrics api. Can b
 Adding a data pack resource
 - The identifiers namespace should be your mod id, the path is the resource name - such as minecrafts "tags" or "advancement"
 - The codec is the codec used for loading a single file in the data pack.
+- Dependencies - a varargs argument present in all method overloads at the end, allows you to specify resources which need to be loaded before this resource can be loaded
 - The loaded values are stored as a ```Map``` with ```Identifier``` as a key and the value loaded from that file.
   The identifiers namespace is the namespace under which it was specified in the data pack, the path is the path to the
   file excluding the resource name.
