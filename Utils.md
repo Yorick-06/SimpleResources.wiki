@@ -17,7 +17,7 @@ is passed to the method the correct result of ```null``` will be returned.
 - ```CompletableFuture<Suggestions> suggestMatching(Collection<String> options, SuggestionsBuilder builder)``` suggests options from a collection of strings based on the users input
 
 ## Command-Execution methods
-Can be used to run functions and commands, by default ```withLevel(2)``` and ```withSilent()``` are added to the source. All of those methods have overloads with various arguments missing and a "raw" method which does not add anything extra to the source.
+Can be used to run functions and commands, by default ```withLevel(2)``` (2.3.0 switched this to ```withLevel(4)```) and ```withSilent()``` are added to the source. All of those methods have overloads with various arguments missing and a "raw" method which does not add anything extra to the source.
 
 - ```boolean executeFunction(ServerCommandSource source, Identifier functionId, ReturnValueConsumer returnValueConsumer)``` tries to execute a function with the specified id as the source with , returns true if the function was found, false if it wasnt. The ```ReturnValueConsumer``` gets ran after the function has finished executing.
 - ```boolean executeMacroFunction(ServerCommandSource source, Identifier functionId, NbtCompound data, ReturnValueConsumer returnValueConsumer)``` mostly the same as the previous function, but allows you to add nbt data with which the function will run.
