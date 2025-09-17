@@ -112,7 +112,7 @@ This annotation changes the id of the field, by default the id is the fields nam
 the codec and when specifying the codec with ```ClassFieldsCodec.withCodec(Codec<?> codec, String... fieldIds)```
 
 ## @Ignore
-This annotation marks the field as ignored, this means that it will get ignored for both serialization and deserialization.
+This annotation marks the field as ignored, this means that it will get ignored for both serialization and deserialization. Does not work for records.
 
 ## @OptionalField
 By default, any data loaded by this codec must include values for all the fields. By marking this field as ```@OptionalField```,
@@ -123,4 +123,4 @@ This annotation can be used on the class to also serialize/deserialize the field
 checked for this annotation.
 
 # Restrictions
-- The class cannot be a record
+- ~~The class cannot be a record~~ (Records supported from 2.3.0)
