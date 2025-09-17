@@ -1,3 +1,13 @@
+## Release - 2.3.0 17/9/2025
+- ResourceUtil now executes commands with permission level 4 instead of 2
+- ClassFieldsCodec now supports records, also has new helper methods which allow you to ommit the default constructor or class
+- ClassFieldsCodec now tries to return a partial result when possible
+introduced a command for repairing configs which takes the partial result after parsing and writes it back to the file, hoping that any missing fields have been filled with default values (useful when a new version adds a field to a config, user does not need to delete the file or try to figure out which value is missing)
+
+## Release - 2.2.1 29/3/2025
+- Adds the option to add other data/resource pack resources as dependencies to your resources
+- Switched to an entrypoint system when registering custom extensions which ensures all custom file types are registered before any config is loaded
+
 ## Release - 2.2.0 8/3/2025
 - Added a config which contains the users preferred extension and an option to send datapack reload errors as feedback to the user
 - Config file extensions are no longer specified when creating the config, but the users preferred extension is used
